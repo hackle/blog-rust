@@ -1,16 +1,18 @@
 service: blog
+frameworkVersion: '4'
+configValidationMode: error
 
 provider:
   name: aws
   region: ap-southeast-2
-  state: prod
+  stage: prod
 
 package:
   individually: true
 
 functions:
   rust:
-    runtime: provided.al2
+    runtime: provided.al2023
     handler: hello.handler
     environment:
       REMOTE_MARKDOWN_PATH: https://raw.githubusercontent.com/hackle/blog-rust/master/raw

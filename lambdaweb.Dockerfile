@@ -1,12 +1,12 @@
 #!/usr/bin/env buildah bud --layers=true -t lambda_builder
 
-FROM amazonlinux:2
+FROM amazonlinux:2023
 
 # Setup build environment
 RUN mkdir -p /build/src && \
-    yum update -y && \
+    dnf upgrade -y && \
 # Add required packages
-    yum install -y awscli gcc openssl-devel tree zip && \
+    dnf install -y awscli gcc openssl-devel tree zip && \
 # Install rust with rustup
     curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
 

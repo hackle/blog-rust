@@ -1,4 +1,4 @@
-FROM rust:1.58 as builder
+FROM rust:1 as builder
 
 RUN USER=root cargo new --bin blog-rust
 WORKDIR ./blog-rust

@@ -8,9 +8,9 @@ name = "bootstrap"
 path = "src/main.rs"
 
 [dependencies]
-rocket = "0.5.0-rc.1"
+rocket = "0.5"
 reqwest = { version = "0.11", features = ["json", "blocking"] }
-lambda-web = { version = "0.1.8", features=["rocket05"] }
+lambda-web = { version = "0.2.1", features=["rocket05"] }
 regex = "1"
 comrak = "0.12"
 serde = { version = "1.0", features = ["derive"] }
@@ -21,5 +21,5 @@ chrono = { version="0.4", features=["serde"] }
 markdown_to_text = '1.0'
 
 [dependencies.rocket_dyn_templates]
-version = "0.1.0-rc.1"
+version = "0.1"
 features = ["handlebars", "tera"]
