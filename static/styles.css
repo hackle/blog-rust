@@ -102,3 +102,9 @@ img[alt="Hackle Wayne"] {
     margin-right: 20px;
     border-width: 0;
 }
+
+.book-cover-thumbnail {
+    width: 96px;
+    position: relative;
+    top: -10px;
+}
