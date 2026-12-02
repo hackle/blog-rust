@@ -49,6 +49,12 @@ a.title:active
     color: darkgreen;
 }
 
+img.book-cover-thumbnail {
+    width: 96px;
+    position: relative;
+    top: -10px;
+}
+
 @media (max-width: 650px) {
     .links {
         position: unset;
@@ -71,6 +77,10 @@ a.title:active
 
     .subtitle {
         font-size: smaller;
+    }
+
+    img.book-cover-thumbnail {
+        width: 50px;
     }
 }
 
@@ -101,10 +111,4 @@ img[alt="Hackle Wayne"] {
     float: left;
     margin-right: 20px;
     border-width: 0;
-}
-
-.book-cover-thumbnail {
-    width: 96px;
-    position: relative;
-    top: -10px;
 }
