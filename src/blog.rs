@@ -2,7 +2,7 @@ use std::{path::PathBuf};
 use chrono::{DateTime, Utc };
 use comrak::{ComrakExtensionOptions, ComrakOptions, markdown_to_html};
 use regex::Regex;
-use rocket::{response::content::Xml};
+use rocket::response::content::RawXml;
 use rss::{ItemBuilder, ChannelBuilder, Item};
 use serde::{Deserialize};
 
@@ -141,7 +141,7 @@ pub fn make_blog(current_post: &Post, all_posts: &Vec<Post>, markdown: &String) 
     let description = markdown_to_text::convert(&markdown.to_string())
         .split("\n")
         .collect::<Vec<_>>()
-        .first().unwrap().to_string();;
+        .first().unwrap().to_string();
 
     let see_also = all_posts
         .iter()
@@ -175,7 +175,7 @@ pub fn find_post_for_slug(posts: &Vec<Post>, slug_to_find: &str) -> Post {
         .to_owned();
 }
 
-pub async fn build_rss(remote_url: &Result<String, String>) -> Result<Xml<String>, String> {
+pub async fn build_rss(remote_url: &Result<String, String>) -> Result<RawXml<String>, String> {
     let all_posts = match remote_url {
         Ok(remote_url) => load_all_posts_remote(&GithubSource::new(&remote_url)).await,
         Err(var_err) => Err(var_err.to_string())
@@ -203,7 +203,7 @@ pub async fn build_rss(remote_url: &Result<String, String>) -> Result<Xml<String
         .pub_date(Some(pub_date.to_rfc2822()))
         .build();
 
-        return Ok(Xml(channel.to_string()));
+        return Ok(RawXml(channel.to_string()));
     });
 }
 
