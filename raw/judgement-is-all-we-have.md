@@ -1,14 +1,16 @@
-Do the choice of programming languages matter? And is software design an outdated pursuit? From the view of the agentic-coding enthusiasts, the answer to both questions would be a resounding "no". They would claim that agents are able to unfailingly produce working code in any language, and there is no need for human to "micromanage" by providing judgement in either design or review. Ironically, if you ask the agents themselves, they will very likely answer in sensibly modest and restrained ways. No matter, the enthusiasts must be enthusiastic.
+# AI Can Code. Design Still Matters.
 
-For the sake of sanity, we can be old fashioned, and attempt to reach an assessment by producing and observing evidence. This is what follows: the exercise of giving coding agents unsophisticated instructions to produce a simple program in different languages including Kotlin, TypeScript and Rust; then in Rust, giving increasingly opinionated instructions. We observe the differences in the output, to formulate an opinion of the role of programming languages and software design.
+Do programming languages matter? And is software design an outdated pursuit? From the perspective of agentic-coding enthusiasts, the answer to both questions is a resounding "no." They would claim that agents can unfailingly produce working code in any language, and that humans need not "micromanage" them with judgement about design or review. Ironically, if you ask the agents themselves, they will very likely answer in sensibly modest and restrained ways. No matter: the enthusiasts must be enthusiastic.
+
+For the sake of sanity, we can be old-fashioned and try to assess the claims by producing and observing evidence. What follows is an exercise in giving coding agents unsophisticated instructions to produce a simple program in C#, TypeScript, and Rust, then giving them increasingly opinionated instructions in Rust. We can observe the differences in the output and use them to form an opinion about the role of programming languages and software design.
 
 ## A calculator in C#, TypeScript and Rust
 
-I give the following instructions to a coding agent (on a well-known non-cheap model), specifying C#, TypeScript and Rust respectively,
+I gave a coding agent (running on a well-known, non-cheap model) the following instruction, once each for C#, TypeScript, and Rust:
 
 > create a small calculator in C# that can add, subtract, divide and multiply numbers from strings.
 
-Below is the sensible C# implementation in the spirit of EAFP - "Easier to Ask for Forgiveness than Permission", or, don't obsess about errors too much, throw exceptions freely, because someone will handle it (TM).
+Below is the sensible C# implementation, in the spirit of EAFP — "Easier to Ask for Forgiveness than Permission." In other words, don't obsess over errors: throw exceptions freely, because someone will handle them (TM).
 
 ```csharp
 enum Operation
@@ -99,13 +101,13 @@ The takeaway from this round of output, is that the paradigm of Rust as the lang
 
 ## Bring the paradigms up to par
 
-Is it possible to instruct the agents to produce equally sound solution in C# or TypeScript? Having seen the comparison, but without literacy in design, one may "prompt" along the lines of "catch and handle all exceptions", if not also pointing out function names or line numbers specifically, with some yelling sprinkled throughout the lines.
+Is it possible to instruct agents to produce equally sound solutions in C# or TypeScript? After seeing the comparison, someone without design literacy might prompt them to "catch and handle all exceptions," perhaps pointing to specific function names or line numbers, with some yelling sprinkled in for good measure.
 
 However, one with sufficient literacy in design would simply ask,
 
 > make the code total
 
-Which brings the updated TypeScript implementation as below,
+That brings us to the updated TypeScript implementation:
 
 ```TypeScript
 enum Operation {
@@ -162,19 +164,19 @@ function calculate(
 }
 ```
 
-Alas, the word "total" seems to have done wonders - not only does the agent add a union of errors, but also preventing empty or blank strings from entering the calculation. A sharp reader would also pick out sillinesses such as checking the input strings only _after_ conversion to numbers, as well as the use of `enum` instead of the union of string literals, but one must not get too riled up in the age of relaxation. "Serenity now!"
+Alas, the word "total" seems to have worked wonders: the agent adds a union of errors and prevents empty or blank strings from entering the calculation. A sharp reader might also spot sillinesses, such as checking the input strings _after_ converting them to numbers and using an `enum` instead of a union of string literals. But one mustn't get too riled up in this age of relaxation. "Serenity now!"
 
-The takeaway from this round: not all prompts or prompters are equal; a prompter with higher literacy in design (if you think it's just about aesthetics, take note), who also happens to care about what they are doing, is able to produce a prompt with higher leverage, resulting in more resilient software.
+The takeaway from this round: not all prompts or prompters are equal. A prompter with greater design literacy (and if you think design is just about aesthetics, take note) who also cares about the work can write a more effective prompt and get more resilient software.
 
 ## Rust does not cure all
 
-Rust is having its moment with the euphoric headlines of "rewrite to Rust!" not the least the one-shot agentic rewrites, flooding the industry with the impression that it cures all of software's problems. Not exactly.
+Rust is having its moment, with euphoric headlines like "Rewrite to Rust!" One-shot agentic rewrites are also flooding the industry, giving the impression that Rust cures all of software's problems. Not exactly.
 
-Assuming we need to implement the extra requirement of tracking illegal operations in the calculator, a spec-driven enthusiast (pretend, of course) may ask,
+Suppose we need to add a requirement to track illegal operations in the calculator. A spec-driven enthusiast (pretend, obviously) might ask:
 
 > support the scenario of invalid operations.
 
-Which brings us the updated solution as below,
+That brings us to the updated solution:
 
 ```Rust
 #[derive(Debug)]
@@ -216,11 +218,10 @@ fn calculate(
 }
 ```
 
-(You may question my integrity here and claim I am being disingenuous for giving such obvious problematic prompts, but this is actually a close approximation of a pattern I've seen twice in the last two weeks across Rust and Kotlin, almost certainly with more sophisticated prompting / planning, on more powerful models.)
+(You may question my integrity and accuse me of being disingenuous for giving such obviously problematic prompts. But this is a close approximation of a pattern I've seen twice in the last two weeks, in both Rust and Kotlin, almost certainly with more sophisticated prompting and planning on more powerful models.)
 
-Surprisingly (not really, these are probabilistic machines), the same agent grew more vigilant and created tagged error cases, however, that does extricate it from the bad decision of grouping the invalid operation with the existing operations, instead of tying the new error to the `Operation` type.
+Surprisingly (not really; these are probabilistic machines), the same agent became more vigilant and created tagged error cases. However, that doesn't free it from the bad decision to group the invalid operation with the existing operations instead of tying the new error to the `Operation` type.
 
-We can rightfully blame it on the vague and therefore ambiguous prompt, and promise to be more vigilant next time around, but the takeaway from this final round is: even the powerful models cannot save us from bad judgements, or wishful prompters who is not only unable to accurately specify the requirements, but also too naively trusting, or insufficiently motivated, or simply cannot be arsed to review the output. 
+We can rightly blame the vague, ambiguous prompt and promise to be more vigilant next time. But the takeaway from this final round is that even powerful models cannot save us from bad judgement—or from wishful prompters who can't specify requirements accurately, trust too naively, lack motivation, or simply can't be arsed to review the output.
 
-Have mercy...
-
+I will understand if the enthusiasts view this as a feeble or ill-advised attempt at nitpicking the unstoppable take-over by the new omni-potent. That would be mistaken. The intended message is to not throw away good judgement or any attempts at it; in the end, when it matters most, judgement is all we have.
